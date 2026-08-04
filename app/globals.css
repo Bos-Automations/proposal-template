@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1a1a2e;
+  --color-night: #0e0e1a;
+  --color-panel: #171727;
+  --color-bared: #e63946;
+  --color-bared-dark: #c92a37;
+  --color-bared-soft: #f2707a;
+  --color-fairway: #2f9e63;
+  --color-fog: #f5f5f5;
+  --color-mist: #a1a1a1;
+  /* "paper" is always white — for text on red buttons in either theme */
+  --color-paper: #ffffff;
+  --font-heading: var(--font-montserrat), "Arial Black", Helvetica, sans-serif;
+  --font-body: var(--font-barlow), Arial, Helvetica, sans-serif;
+}
+
+/* Light theme: remap the palette tokens. `white` becomes the ink color so
+   every text-white/NN, border-white/NN, bg-white/NN utility flips with it. */
+html.light {
+  --color-white: #191927;
+  --color-night: #f5f5f8;
+  --color-panel: #ffffff;
+  --color-ink: #ebecf2;
+  --color-bared-soft: #c92a37;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-night);
+  color: var(--color-white, #ffffff);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+}
+
+/* Theme-dependent logo swap */
+html.light .logo-on-dark {
+  display: none;
+}
+html:not(.light) .logo-on-light {
+  display: none;
+}
+
+::selection {
+  background: var(--color-bared);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-night);
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a3e;
+  border-radius: 5px;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: #c9cad4;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-bared);
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.08);
+  }
+}
+.animate-pulse-glow {
+  animation: pulseGlow 6s ease-in-out infinite;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+.animate-kenburns {
+  animation: kenburns 20s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-pulse-glow,
+  .animate-kenburns {
+    animation: none;
+  }
+}
