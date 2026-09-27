@@ -60,7 +60,11 @@ grant select on public.proposal_signature_status to anon;
 
 -- Signing RPC: validates input, computes the amount from the proposal's
 -- pricing config, blocks duplicate signatures per agreement.
+-- Drop the pre-2026-09 overload (no p_secret) so re-running this file leaves
+-- only the secret-gated version.
+drop function if exists public.sign_agreement(text, text, boolean, text, text, text, text);
 create or replace function public.sign_agreement(
+  p_secret text,
   p_slug text,
   p_agreement text,
   p_include_addon boolean,
@@ -79,6 +83,9 @@ declare
   v_total numeric;
   v_selected jsonb := '[]'::jsonb;
 begin
+  if p_secret is distinct from '__LOG_SECRET__' then
+    raise exception 'unauthorized';
+  end if;
   if p_agreement not in ('design', 'product') then
     raise exception 'invalid agreement';
   end if;
@@ -132,7 +139,7 @@ end;
 $$;
 
 revoke all on function public.sign_agreement from public;
-grant execute on function public.sign_agreement(text, text, boolean, text, text, text, text) to anon;
+grant execute on function public.sign_agreement(text, text, text, boolean, text, text, text, text) to anon;
 
 -- ---------- Access log ----------
 create table if not exists public.proposal_access_log (

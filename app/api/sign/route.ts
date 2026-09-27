@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { signAgreement } from "@/lib/supabase";
-import { getSession } from "@/lib/auth";
+import { getSession, LOG_SECRET } from "@/lib/auth";
 import { PROPOSAL } from "@/lib/proposal";
 import { SIGNING_PARTIES, SITE } from "@/lib/site";
 
@@ -53,6 +53,7 @@ export async function POST(req: NextRequest) {
 
     // Amounts are computed and validated inside the database RPC.
     const row = await signAgreement({
+      secret: LOG_SECRET,
       slug: PROPOSAL.slug,
       agreement,
       includeAddon,

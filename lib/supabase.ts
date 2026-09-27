@@ -62,6 +62,7 @@ export async function getAgreements(slug: string): Promise<Agreements> {
 }
 
 export async function signAgreement(args: {
+  secret: string;
   slug: string;
   agreement: "design" | "product";
   includeAddon: boolean;
@@ -75,6 +76,7 @@ export async function signAgreement(args: {
     method: "POST",
     headers,
     body: JSON.stringify({
+      p_secret: args.secret,
       p_slug: args.slug,
       p_agreement: args.agreement,
       p_include_addon: args.includeAddon,
